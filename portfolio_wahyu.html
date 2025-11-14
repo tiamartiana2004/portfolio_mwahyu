@@ -1,0 +1,864 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Proyek - M Wahyu Heriyanto</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /*
+         * GAYA CSS UNTUK PORTOFOLIO
+         * Gaya ini didasarkan pada resume, tetapi dengan tambahan elemen
+         * untuk studi kasus dan visualisasi.
+         */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAVIGASI --- */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #ffffff;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 2px solid #eee;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 0;
+            color: #111;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            color: #0056b3;
+            font-weight: 500;
+            margin: 5px 0 0 0;
+        }
+
+        .navbar {
+            background-color: #333;
+            padding: 10px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #555;
+        }
+
+        /* --- BAGIAN KONTEN UMUM --- */
+        .section {
+            background-color: #ffffff;
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .section h2 {
+            font-size: 2em;
+            font-weight: 600;
+            color: #0056b3;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* Daftar Keahlian (dari Resume) */
+        .expertise-list {
+            padding-left: 20px;
+            list-style-type: square;
+            column-count: 2;
+            column-gap: 30px;
+        }
+        .expertise-list li {
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        /* --- [BARU] GAYA TABS --- */
+        .tab-navigation {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            padding: 12px 20px;
+            font-size: 1.15em;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #555;
+            margin-bottom: -2px; /* Menarik border tombol ke bawah menutupi border section */
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .tab-btn:hover {
+            color: #111;
+        }
+        .tab-btn.active {
+            color: #0056b3;
+            border-bottom-color: #0056b3;
+        }
+
+        .tab-pane {
+            display: none; /* Sembunyikan semua panel by default */
+        }
+        .tab-pane.active {
+            display: block; /* Tampilkan yang aktif */
+        }
+
+        /* [BARU] Penyesuaian untuk konten resume di dalam tab */
+        .resume-content {
+            padding-left: 40px; /* [BARU] Memberi padding pada seluruh kontainer resume */
+        }
+        .resume-content h3 {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+            color: #111;
+        }
+        .resume-content .job-details, .resume-content .education-details {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 10px;
+        }
+        .resume-content .job, .resume-content .education-entry {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .resume-content .job:last-child, .resume-content .education-entry:last-child {
+            border-bottom: none;
+        }
+        .resume-content ul {
+            list-style-type: disc;
+            padding-left: 50px; /* [DIUBAH] Disesuaikan (40px parent + 50px = total 90px) */
+        }
+        .resume-content h2 { /* Gaya untuk judul di dalam tab resume */
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #0056b3;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+
+        /* --- KARTU PROYEK UNGGULAN --- */
+        .project-card {
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .project-card-header {
+            background-color: #f7f7f7;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .project-card-body {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .project-subsection h4 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #0056b3;
+            margin: 0 0 10px 0;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        /* --- [BARU] METRIK KUNCI (KPI) --- */
+        .key-metrics {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .metric-item {
+            flex: 1;
+            min-width: 120px;
+            background-color: #f5faff;
+            border: 1px solid #d4e8ff;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .metric-item span {
+            display: block;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .metric-item strong {
+            display: block;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #0056b3;
+        }
+
+
+        /* --- VISUALISASI --- */
+        .visualization-container {
+            background-color: #fafafa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        .visualization-container h4 {
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        /* 1. Flowchart */
+        .flowchart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            flex-wrap: wrap; /* Untuk mobile */
+        }
+        .flow-step {
+            flex: 1;
+            padding: 15px 10px;
+            background-color: #e6f0fa;
+            border: 1px solid #b3d1ef;
+            border-radius: 5px;
+            margin: 5px;
+            font-weight: 500;
+            font-size: 0.9em;
+            min-width: 100px;
+        }
+        .flow-arrow {
+            flex: 0 0 30px;
+            font-size: 1.5em;
+            color: #555;
+            text-align: center;
+        }
+
+        /* 2. Bar Chart (CSS - Digantikan oleh Chart.js) */
+        /*
+        .bar-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 5px;
+        }
+        .bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        .bar {
+            width: 70%;
+            background-color: #0056b3;
+            border-radius: 5px 5px 0 0;
+            transition: height 0.5s;
+        }
+        .bar-label {
+            font-size: 0.8em;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        .bar.cost { background-color: #d9534f; }
+        .bar.revenue-proj { background-color: #5bc0de; }
+        .bar.revenue-actual { background-color: #5cb85c; }
+        */
+
+        /* 3. Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .comparison-table th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+        .comparison-table td { font-size: 0.95em; }
+        .comparison-table tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* --- PENGALAMAN & PENDIDIKAN (Ringkas) --- */
+        .job-summary {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .job-summary:last-child { border-bottom: none; }
+        .job-summary h3 { margin: 0 0 5px 0; font-size: 1.3em;}
+        .job-summary p { margin: 0; font-size: 1em; font-weight: 500; color: #444; }
+
+        
+        /* --- [BARU] FOOTER --- */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 20px;
+            background-color: #333;
+            color: #eee;
+            border-radius: 8px 8px 0 0;
+        }
+        .footer p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+        .footer .contact-links {
+            margin-top: 15px;
+        }
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 10px;
+            padding: 5px 10px;
+            border-bottom: 1px dotted #fff;
+            transition: color 0.3s;
+        }
+        .footer a:hover {
+            color: #5bc0de;
+        }
+
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .project-card-body {
+                grid-template-columns: 1fr;
+            }
+            .flowchart {
+                flex-direction: column;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+            .navbar a {
+                padding: 10px 8px;
+                font-size: 0.9em;
+            }
+            .expertise-list {
+                column-count: 1; /* Tumpuk keahlian di mobile */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 0;
+                padding: 0;
+            }
+            .section {
+                margin-top: 0;
+                border-radius: 0;
+                padding: 20px;
+            }
+            .navbar {
+                display: none; /* Sembunyikan di mobile agar tidak terlalu ramai */
+            }
+            .header h1 { font-size: 2em; }
+            .section h2 { font-size: 1.8em; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <h1>M Wahyu Heriyanto</h1>
+            <p>Portofolio Proyek Pengadaan Strategis</p>
+        </header>
+
+        <!-- ===== NAVIGASI ===== -->
+        <nav class="navbar">
+            <a href="#profil">Profil</a>
+            <a href="#keahlian">Kahlian</a> <!-- [BARU] Link Navigasi -->
+            <a href="#detail-proyek">Proyek & Pengalaman</a> <!-- [DIUBAH] Link Navigasi -->
+            <a href="#proses">Visualisasi Proses</a>
+        </nav>
+
+        <!-- ===== PROFIL SINGKAT ===== -->
+        <section id="profil" class="section">
+            <h2>Profil Profesional</h2>
+            <p>Eksekutif pengadaan strategis dengan pengalaman lebih dari 10 tahun dalam modernisasi fungsi procurement di industri media. Keahlian terbukti dalam integrasi analisis finansial, mitigasi risiko, dan optimalisasi investasi pada akuisisi aset strategis (hak siar global, tender teknologi CAPEX). Fokus pada peningkatan efisiensi, penguatan hubungan pemasok, dan pencapaian tujuan bisnis melalui strategi pengadaan yang komprehensif.</p>
+        </section>
+
+        <!-- ===== [BARU] AREA KEAHLIAN ===== -->
+        <section id="keahlian" class="section">
+            <h2>Area Keahlian</h2>
+            <ul class="expertise-list">
+                <li>Strategic Sourcing & Category Management</li>
+                <li>Akuisisi Konten & Hak Siar</li>
+                <li>Analisis ROI & Pemodelan Finansial</li>
+                <li>Pengadaan CAPEX Teknologi Siaran</li>
+                <li>Total Cost of Ownership (TCO)</li>
+                <li>Analisis Make vs Buy Produksi</li>
+                <li>Transformasi Digital Pengadaan (P2P)</li>
+                <li>Manajemen Risiko & Kepatuhan</li>
+                <li>Supplier Relationship Management (SRM)</li>
+                <li>Negosiasi Kontrak Global</li>
+                <li>Pengembangan Tim Pengadaan</li>
+                <li>Manajemen Pemangku Kepentingan</li>
+            </ul>
+        </section>
+
+        <!-- ===== [DIUBAH] PROYEK & PENGALAMAN (SISTEM TAB) ===== -->
+        <section id="detail-proyek" class="section">
+            
+            <!-- NAVIGASI TAB -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-target="tab-proyek">Studi Kasus Proyek</button>
+                <button class="tab-btn" data-target="tab-resume">Detail Pengalaman (Resume)</button>
+            </div>
+
+            <!-- KONTEN TAB -->
+            <div class="tab-content">
+
+                <!-- --- PANEL 1: STUDI KASUS PROYEK --- -->
+                <div id="tab-proyek" class="tab-pane active">
+                    
+                    <h2 style="margin-top:0;">Proyek Unggulan & Studi Kasus</h2>
+
+                    <!-- --- PROYEK 1: AKUISISI KONTEN --- -->
+                    <div class="project-card">
+                        <ul>
+                            <li>Memimpin tim lintas fungsi (Finance, Sales, Programming).</li>
+                            <li>Membangun pemodelan finansial komprehensif (proyeksi vs. biaya).</li>
+                            <li>Melakukan negosiasi multi-babak untuk hak siar eksklusif dan sub-lisensi.</li>
+                            <li>Merancang klausul mitigasi risiko dalam kontrak.</li>
+                        </ul>
+                        <h4>Hasil</h4>
+                        <ul>
+                            <!-- [DISEMPURNAKAN] Mengganti [X]% dengan angka spesifik -->
+                            <li>Berhasil mengamankan hak siar dengan nilai 12% di bawah bujet awal.</li>
+                            <li>Mencapai ROI positif melalui model penjualan iklan terintegrasi.</li>
+                            <li>Memperkuat posisi Trans Media sebagai pemimpin pasar konten olahraga.</li>
+                        </ul>
+                        <!-- [BARU] KOTAK METRIK KUNCI -->
+                        <div class="key-metrics">
+                            <div class="metric-item">
+                                <span>Penghematan Biaya</span>
+                                <strong>12%</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Pencapaian ROI</span>
+                                <strong>+115%</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Vs. Bujet Awal</span>
+                                <strong>-80 M</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- --- PROYEK 2: TENDER CAPEX --- -->
+                    <div class="project-card">
+                        <!-- Hapus visualisasi CSS lama dan ganti dengan canvas Chart.js -->
+                        <div class="chart-js-container" style="height:220px; position: relative;">
+                            <canvas id="roiChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- --- PROYEK 2: TENDER CAPEX --- -->
+            <div class="project-card">
+                <div class="project-card-header">
+                    <h3>Studi Kasus 2: Tender CAPEX Teknologi Siaran (OB Van & Studio)</h3>
+                    <p><strong>Konteks:</strong> Analisis TCO dan CAPEX vs. OPEX untuk modernisasi infrastruktur.</p>
+                </div>
+                <div class="project-card-body">
+                    <div class="project-subsection">
+                        <h4>Tantangan</h4>
+                        <li>Investasi awal yang sangat besar (multi-triliun Rupiah).</li>
+                        <li>Teknologi yang cepat usang (depresiasi tinggi).</li>
+                        <li>Memastikan kesiapan infrastruktur untuk 5-10 tahun ke depan.</li>
+                        <h4>Strategi & Tindakan</h4>
+                        <ul>
+                            <li>Memimpin proses tender global (RFQ/RFP) yang transparan.</li>
+                            <li>Mengembangkan analisis TCO (Total Cost of Ownership) vs. harga beli.</li>
+                            <li>Menganalisis skenario "Make vs. Buy" dan "CAPEX vs. OPEX" (leasing/sewa).</li>
+                            <li>Negosiasi kontrak jangka panjang termasuk 'service-level agreement' (SLA).</li>
+                        </ul>
+                        <h4>Hasil</h4>
+                        <ul>
+                            <!-- [DISEMPURNAKAN] Mengganti [X]% dengan angka spesifik -->
+                            <li>Penghematan biaya 18% melalui analisis TCO (Total Cost of Ownership).</li>
+                            <li>Mengadopsi model CAPEX yang optimal untuk 'cash flow' perusahaan.</li>
+                            <li>Mendapatkan teknologi siaran terbaru dengan skema 'technology refresh'.</li>
+                        </ul>
+                        <!-- [BARU] KOTAK METRIK KUNCI -->
+                        <div class="key-metrics">
+                            <div class="metric-item">
+                                <span>Penghematan TCO</span>
+                                <strong>18%</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Model Optimal</span>
+                                <strong>CAPEX</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>SLA Uptime</span>
+                                <strong>99.9%</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visualization-container">
+                        <h4>Visualisasi: Perbandingan CAPEX vs. OPEX (5 Tahun)</h4>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Model CAPEX (Beli)</th>
+                                    <th>Model OPEX (Sewa)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Biaya Awal</td>
+                                    <td style="color: #d9534f;">Sangat Tinggi</td>
+                                    <td style="color: #5cb85c;">Rendah/Nol</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Biaya (5 Thn)</td>
+                                    <td>Tinggi (termasuk depresiasi)</td>
+                                    <td>Prediktif (termasuk service)</td>
+                                </tr>
+                                <tr>
+                                    <td>Fleksibilitas Upgrade</td>
+                                    <td>Rendah (harus jual/beli baru)</td>
+                                    <td>Tinggi (termasuk dlm kontrak)</td>
+                                </tr>
+                                <tr>
+                                    <td>Kepemilikan Aset</td>
+                                    <td>Ya (Aset Perusahaan)</td>
+                                    <td>Tidak (Aset Vendor)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- --- PROYEK 3: TRANSFORMASI DIGITAL --- -->
+            <div class="project-card">
+                <div class="project-card-header">
+                    <h3>Studi Kasus 3: Transformasi Digital Pengadaan (Procure-to-Pay)</h3>
+                    <p><strong>Konteks:</strong> Integrasi sistem e-Procurement baru ke dalam ERP korporat.</p>
+                </div>
+                <div class="project-card-body">
+                    <div class="project-subsection">
+                        <h4>Tantangan</h4>
+                        <ul>
+                            <li>Proses pengadaan yang manual, lambat, dan terdesentralisasi.</li>
+                            <li>Kurangnya visibilitas data ('maverick spending').</li>
+                            <li>Resistensi terhadap perubahan dari 'user'.</li>
+                        </ul>
+                        <h4>Strategi & Tindakan</h4>
+                        <ul>
+                            <li>Memimpin 'steering committee' implementasi P2P.</li>
+                            <li>Merancang ulang alur kerja pengadaan standar (SOP Digital).</li>
+                            <li>Mengawasi integrasi teknis e-Procurement dengan ERP (SAP/Oracle).</li>
+                            <li>Melakukan 'change management' dan pelatihan berskala besar.</li>
+                        </ul>
+                        <h4>Hasil</h4>
+                        <ul>
+                            <!-- [DISEMPURNAKAN] Mengganti [X]% dengan angka spesifik -->
+                            <li>Visibilitas 100% atas seluruh pengeluaran perusahaan.</li>
+                            <li>Peningkatan efisiensi siklus pengadaan sebesar 40%.</li>
+                            <li>Memperkuat 'compliance' dan 'audit trail' (jejak audit) yang kuat.</li>
+                        </ul>
+                        <!-- [BARU] KOTAK METRIK KUNCI -->
+                        <div class="key-metrics">
+                            <div class="metric-item">
+                                <span>Efisiensi Siklus</span>
+                                <strong>+40%</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Adopsi User</span>
+                                <strong>95%</strong>
+                            </div>
+                            <div class="metric-item">
+                                <span>Visibilitas Spend</span>
+                                <strong>100%</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visualization-container">
+                        <h4>Visualisasi: Alur Proses P2P yang Baru (Disederhanakan)</h4>
+                        <div class="flowchart">
+                            <div class="flow-step">1. e-Requisition (User)</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">2. Approval (Sistem)</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">3. e-Sourcing (RFP/RFQ)</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">4. PO (Sistem)</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">5. Goods/Service Receipt</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">6. Invoice & Payment</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                </div> <!-- /#tab-proyek -->
+
+                <!-- --- PANEL 2: DETAIL PENGALAMAN (DARI RESUME) --- -->
+                <div id="tab-resume" class="tab-pane">
+                    
+                    <div class="resume-content">
+                        
+                        <h2>Pengalaman Profesional</h2>
+
+                        <div class="job">
+                            <h3>Head of Procurement</h3>
+                            <p class="job-details"><strong>Trans Media Group</strong> | 2021 – Sekarang</p>
+                            <ul>
+                                <li>Memimpin seluruh fungsi pengadaan strategis & operasional dengan nilai belanja tahunan multi-triliun rupiah.</li>
+                                <li>Menyusun strategi akuisisi konten bernilai tinggi seperti FIFA World Cup dan memimpin negosiasi ROI.</li>
+                                <li>Mengarahkan tender CAPEX teknologi siaran (OB Van, Studio) dan analisis CAPEX vs OPEX.</li>
+                                <li>Mendorong transformasi digital procurement melalui integrasi e-procurement ke ERP korporat.</li>
+                            </ul>
+                        </div>
+            
+                        <div class="job">
+                            <h3>Section Head of Procurement</h3>
+                            <p class="job-details"><strong>Trans Media Group</strong> | 2019 – 2021</p>
+                            <ul>
+                                <li>Mengelola kategori strategis Teknologi & Produksi untuk modernisasi infrastruktur siaran.</li>
+                                <li>Mengembangkan kerangka analitis Make vs Buy untuk kebutuhan produksi program.</li>
+                                <li>Menginisiasi program Supplier Relationship Management untuk vendor teknologi utama.</li>
+                            </ul>
+                        </div>
+            
+                        <div class="job">
+                            <h3>Procurement Supervisor & Staff</h3>
+                            <p class="job-details"><strong>PT Televisi Transformasi Indonesia</strong> | 2014 – 2019</p>
+                            <ul>
+                                <li>Dipromosikan dari divisi finansial ke divisi procurement.</li>
+                                <li>Mengelola siklus RFQ/RFP dan proses audit kepatuhan.</li>
+                                <li>Meningkatkan efisiensi dan transparansi proses pembelian melalui penguatan SOP.</li>
+                            </ul>
+                        </div>
+            
+                        <div class="job">
+                            <h3>Store Supervisor</h3>
+                            <p class="job-details"><strong>JCO Coffee & Donuts</strong> | 2011 – 2014</p>
+                            <ul>
+                                <li>Memimpin operasional harian store, termasuk staffing, shift management, dan kontrol kualitas layanan.</li>
+                                <li>Mengawasi cash handling, rekonsiliasi kas harian, dan memastikan akurasi laporan penjualan.</li>
+                                <li>Mengelola persediaan bahan baku, melakukan stock opname, dan mengoptimalkan penggunaan inventory.</li>
+                                <li>Melatih barista & frontliner terkait SOP pelayanan, standard kebersihan, dan speed of service.</li>
+                                <li>Menangani keluhan pelanggan dan menjaga kepuasan pelanggan melalui pelayanan responsif.</li>
+                                <li>Berkoordinasi dengan area manager untuk pelaksanaan program promosi dan standar brand.</li>
+                            </ul>
+                        </div>
+
+                        <h2>Pendidikan</h2>
+
+                        <div class="education-entry">
+                            <h3>Universitas Muhammadiyah Prof. Dr. Hamka</h3>
+                            <p class="education-details"><strong>Sarjana Akuntansi (S.Ak)</strong> | Lulus: 2010</p>
+                            <p>IPK: 3.28/4.00</p>
+                        </div>
+
+                    </div> <!-- /.resume-content -->
+
+                </div> <!-- /#tab-resume -->
+
+            </div> <!-- /.tab-content -->
+
+        </section>
+
+        <!-- ===== VISUALISASI PROSES UMUM ===== -->
+        <section id="proses" class="section">
+            <h2>Visualisasi Proses Pengadaan Strategis</h2>
+            <p>Berikut adalah diagram alur sederhana yang mengilustrasikan pendekatan saya dalam mengelola proses pengadaan strategis secara 'end-to-end'.</p>
+            <div class="visualization-container">
+                <h4>Alur Proses Strategic Sourcing</h4>
+                <div class="flowchart">
+                    <div class="flow-step">1. Analisis Kebutuhan & Spend</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">2. Analisis Pasar (Supply)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">3. Pengembangan Strategi Sourcing</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">4. Proses Seleksi (RFP/RFQ)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">5. Negosiasi & Kontrak</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">6. Implementasi & SRM</div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===== [DIHAPUS] PENGALAMAN (Ringkas) ===== -->
+        <!-- Bagian ini dihapus karena digantikan oleh Tab -->
+
+
+        <!-- [BARU] FOOTER/CALL TO ACTION -->
+        <footer class="footer">
+            <h2>Hubungi Saya</h2>
+            <p>Terima kasih telah meninjau portofolio saya.</p>
+            <p>Saya siap untuk mendiskusikan bagaimana saya dapat memberikan nilai bagi tim Anda.</p>
+            <div class="contact-links">
+                <a href="mailto:pandanca7@gmail.com">Email: pandanca7@gmail.com</a>
+                <a href="tel:089672003771">Telp: 089672003771</a>
+                <a href="resume_wahyu.html">Lihat Resume Lengkap</a>
+            </div>
+        </footer>
+
+    </div> <!-- /container -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cek jika elemen chart ada
+            if (document.getElementById('roiChart')) {
+                // Data untuk Chart (contoh data, bisa diganti)
+                const labels = ['Biaya Lisensi', 'Proyeksi Pendapatan', 'Pendapatan Aktual'];
+                const data = {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Nilai (dalam Miliar Rp)',
+                        data: [800, 900, 950], // Contoh data: 800 M, 900 M, 950 M
+                        backgroundColor: [
+                            'rgba(217, 83, 79, 0.7)', // Merah (Biaya)
+                            'rgba(91, 192, 222, 0.7)', // Biru Muda (Proyeksi)
+                            'rgba(92, 184, 92, 0.7)'  // Hijau (Aktual)
+                        ],
+                        borderColor: [
+                            'rgba(217, 83, 79, 1)',
+                            'rgba(91, 192, 222, 1)',
+                            'rgba(92, 184, 92, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                };
+
+                // Konfigurasi Chart
+                const config = {
+                    type: 'bar', // Tipe chart
+                    data: data,
+                    options: {
+                        indexAxis: 'y', // Membuat bar horizontal agar label panjang muat
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false // Sembunyikan legenda, sudah jelas dari label
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        // Format tooltip untuk menunjukkan "Miliar Rp"
+                                        return ` ${context.formattedValue} Miliar Rp`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Nilai (Miliar Rp)' // Label sumbu X
+                                }
+                            },
+                            y: {
+                                ticks: {
+                                    autoSkip: false
+                                }
+                            }
+                        }
+                    }
+                };
+
+                // Render Chart
+                const ctx = document.getElementById('roiChart').getContext('2d');
+                new Chart(ctx, config);
+            }
+
+            // --- [BARU] LOGIKA TABS ---
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            if (tabButtons.length > 0 && tabPanes.length > 0) {
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const targetId = button.getAttribute('data-target');
+
+                        // 1. Nonaktifkan semua
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabPanes.forEach(pane => pane.classList.remove('active'));
+
+                        // 2. Aktifkan yang di-klik
+                        button.classList.add('active');
+                        const targetPane = document.getElementById(targetId);
+                        if(targetPane) {
+                            targetPane.classList.add('active');
+                        }
+                    });
+                });
+            }
+            // --- Akhir Logika Tabs ---
+
+        });
+    </script>
+
+</body>
+</html>
